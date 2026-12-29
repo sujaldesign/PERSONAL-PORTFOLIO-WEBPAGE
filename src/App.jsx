@@ -43,8 +43,14 @@ export default function App() {
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Sujal Lohakare home"><span className="brand-mark">S.</span><span>SUJAL LOHAKARE</span></a>
         <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
-          {links.map((link) => <a key={link.href} className={active === link.href.slice(1) ? "nav-link active" : "nav-link"} href={link.href} onClick={closeMenu}>{link.label}</a>)}
-          <a className="nav-cta" href="#contact" onClick={closeMenu}>Let’s talk <ArrowUpRight size={14} /></a>
+          {links.map((link) => {
+            const selected = active === link.href.slice(1);
+            return <a key={link.href} className={selected ? "nav-link active" : "nav-link"} href={link.href} aria-current={selected ? "page" : undefined} onClick={() => { setActive(link.href.slice(1)); closeMenu(); }}>
+              {selected && <motion.span className="nav-active-indicator" layoutId="nav-active-indicator" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+              <span className="nav-label">{link.label}</span>
+            </a>;
+          })}
+          <a className="nav-cta" href="#contact" onClick={() => { setActive("contact"); closeMenu(); }}>Let’s talk <ArrowUpRight size={14} /></a>
         </nav>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
       </header>
