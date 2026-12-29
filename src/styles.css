@@ -237,3 +237,29 @@ body{background:#171513;color:#eee6dc}
 @media(max-width:650px){
   .projects .project-links .project-github-link{min-height:33px;padding:0 11px}
 }
+
+/* Match the compact outlined GitHub control from the reference on every project card */
+.projects .project-links .project-github-link{
+  min-width:124px;
+  min-height:38px;
+  padding:0 12px;
+  gap:9px;
+  justify-content:space-between;
+  border-radius:9px;
+  border-color:rgba(211,190,169,.34);
+  background:rgba(231,216,199,.045);
+  color:#e5d5c5;
+  font-size:10px;
+  letter-spacing:.15px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 4px 13px rgba(0,0,0,.1);
+}
+.projects .project-links .project-github-link svg:first-child{width:17px;height:17px}
+.projects .project-links .project-github-link svg:last-child{width:14px;height:14px}
+.projects .project-links .project-github-link:hover{
+  background:rgba(211,190,169,.105);
+  border-color:rgba(211,190,169,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 20px rgba(0,0,0,.18);
+}
+@media(max-width:650px){
+  .projects .project-links .project-github-link{min-width:120px;min-height:36px}
+}
