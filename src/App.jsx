@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, ArrowUp, Github, Linkedin, Menu, X,
   Code2, Palette, Layers3, Sparkles, MousePointer2, Users, Brain, Aperture,
-  Braces, Monitor, Figma, Terminal, ChevronRight, ExternalLink
+  Braces, Monitor, Figma, Terminal, ChevronRight, ExternalLink, Mail, Instagram, Phone
 } from "lucide-react";
 
 const links = [
@@ -223,6 +223,11 @@ export default function App() {
             <h2>Good ideas<br /><span>start somewhere.</span></h2>
             <p>Open to connecting, collaborating and learning through interesting ideas.</p>
             <div className="contact-actions"><a className="button button-primary" href="https://www.linkedin.com/in/sujal-lohakare/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a><a className="button button-quiet" href="https://github.com/sujaldesign" target="_blank" rel="noreferrer">Explore GitHub <ArrowUpRight size={16} /></a></div>
+            <div className="contact-details" aria-label="Direct contact details">
+              <a className="contact-detail" href="mailto:workwithsujal07@gmail.com"><Mail size={16} /><span><small>EMAIL</small>workwithsujal07@gmail.com</span><ArrowUpRight size={14} /></a>
+              <a className="contact-detail" href="https://www.instagram.com/xd_sujall_/" target="_blank" rel="noreferrer"><Instagram size={16} /><span><small>INSTAGRAM</small>@xd_sujall_</span><ArrowUpRight size={14} /></a>
+              <a className="contact-detail" href="tel:+919272506246"><Phone size={16} /><span><small>PHONE</small>+91 92725 06246</span><ArrowUpRight size={14} /></a>
+            </div>
             <div className="contact-bottom"><span>HAVE A GREAT IDEA? LET’S TALK.</span><span><span className="status-dot" /> OPEN TO CONNECTIONS</span></div>
           </motion.div>
         </section>
