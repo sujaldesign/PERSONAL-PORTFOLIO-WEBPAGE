@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, ArrowUp, Github, Linkedin, Menu, X,
-  Code2, Palette, Layers3, Sparkles, MousePointer2,
+  Code2, Palette, Layers3, Sparkles, MousePointer2, Users, Brain, Aperture,
   Braces, Monitor, Figma, Terminal, ChevronRight, ExternalLink
 } from "lucide-react";
 
