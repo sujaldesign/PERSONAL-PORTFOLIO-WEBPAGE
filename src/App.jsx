@@ -215,7 +215,7 @@ export default function App() {
                 <h3>{project.title}</h3>
                 <p>{project.note}</p>
                 <div className="project-tech">{project.stack.map((tech)=><span key={tech}>{tech}</span>)}</div>
-                <div className="project-card-foot"><span className="project-status"><i/> {project.status}</span><div className="project-links">{project.live && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live application`} title="Live application"><Monitor size={15}/></a>}<a href={project.href} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} GitHub repository`} title="View source on GitHub"><Github size={15}/><span>Source</span><ArrowUpRight size={13}/></a></div></div>
+                <div className="project-card-foot"><span className="project-status"><i/> {project.status}</span><div className="project-links">{project.live && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live application`} title="Live application"><Monitor size={15}/></a>}<a href={project.href} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} GitHub repository`} title="View source on GitHub"><Github size={15}/><span>GitHub</span><ArrowUpRight size={13}/></a></div></div>
               </div>
             </motion.article>)}
           </div>
