@@ -210,7 +210,7 @@ export default function App() {
               }}
               whileInView={{opacity:1,y:0}} initial={{opacity:0,y:24}} viewport={{once:true,amount:.2}} transition={{duration:.55,delay:Number(project.number)*.08}}>
               <div className="project-card-inner">
-                <div className={`project-card-art ${project.accent}-art`} aria-label={`${project.title} project image placeholder`}><span className="project-image-hint">PROJECT PREVIEW</span><span className="project-art-orbit orbit-a"/><span className="project-art-orbit orbit-b"/><span className="project-art-number">{project.mark}</span><span className="project-art-cross">↗</span><span className="project-art-caption">{project.code}</span></div>
+                <div className={`project-card-art ${project.accent}-art`} aria-label={`${project.title} project image placeholder`}><span className="project-art-orbit orbit-a"/><span className="project-art-orbit orbit-b"/><span className="project-art-number">{project.mark}</span><span className="project-art-cross">↗</span><span className="project-art-caption">{project.code}</span></div>
                 <div className="project-card-meta"><span>{project.type}</span><span>{project.number} / 03</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.note}</p>
