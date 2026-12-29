@@ -190,3 +190,23 @@ body{background:#171513;color:#eee6dc}
   .project-links{align-self:flex-end}
   .project-card,.project-card-inner{min-height:475px;height:475px}
 }
+
+
+/* Active project card: lift the complete card above its siblings */
+.projects{position:relative;z-index:5;overflow:visible}
+.projects .project-grid{position:relative;z-index:2;overflow:visible;transform-style:preserve-3d}
+.projects .project-card{position:relative;z-index:1;transform-origin:50% 50%;transform-style:preserve-3d;backface-visibility:visible;will-change:transform;transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .3s}
+.projects .project-card:hover,
+.projects .project-card:focus-within{z-index:50;transform:perspective(1100px) translate3d(0,-16px,75px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotateZ(-1.25deg) scale(1.045);box-shadow:0 38px 82px rgba(0,0,0,.55),0 0 0 1px rgba(209,182,154,.16),0 0 38px rgba(209,182,154,.12)}
+.projects .project-card:hover .project-card-inner,
+.projects .project-card:focus-within .project-card-inner{transform:translateZ(18px)}
+.projects .project-card-inner{transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:980px){
+  .projects .project-card:hover,.projects .project-card:focus-within{transform:perspective(900px) translate3d(0,-11px,38px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotateZ(-.8deg) scale(1.025)}
+}
+@media(max-width:650px){
+  .projects .project-card:hover,.projects .project-card:focus-within{transform:translate3d(0,-7px,0) rotateZ(-.45deg) scale(1.012)}
+}
+@media(hover:none),(prefers-reduced-motion:reduce){
+  .projects .project-card:hover,.projects .project-card:focus-within{transform:none}
+}
