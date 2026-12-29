@@ -67,7 +67,7 @@ export default function App() {
           <motion.div className="hero-visual" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}>
             <div className="visual-glow" />
             <div className="portrait-frame"><img src="/profile.jpg" alt="Portrait of Sujal Lohakare" onError={(e) => { e.currentTarget.style.display = "none"; }} /><div className="portrait-fallback">SL</div></div>
-            <div className="visual-caption"><span>BASED IN INDIA</span><span>OPEN TO OPPORTUNITIES</span></div>
+            <div className="visual-caption"><span></span><span>OPEN TO OPPORTUNITIES</span></div>
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
           </motion.div>
           <div className="hero-index"><span>01 / 05</span><span>SCROLL TO EXPLORE</span></div>
