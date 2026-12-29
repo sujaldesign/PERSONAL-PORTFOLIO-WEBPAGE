@@ -195,7 +195,6 @@ export default function App() {
               </div>
             </motion.article>)}
           </div>
-          <p className="project-note"><Sparkles size={14}/> Move your pointer across a card to tilt it. Select GitHub to inspect the code, or the live icon to open Ledgerly.</p>
         </section>
 
         <section className="experience section-wrap section-block" id="experience">
