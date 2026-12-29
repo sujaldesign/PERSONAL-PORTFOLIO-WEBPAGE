@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, ArrowUp, Github, Linkedin, Menu, X,
@@ -15,12 +15,13 @@ const links = [
   { label: "Contact", href: "#contact", number: "06" },
 ];
 
-const skillGroups = {
-  All: ["HTML & CSS", "JavaScript", "React", "Node.js", "Express", "MongoDB", "MySQL", "Java", "C / C++", "Flutter", "Firebase", "Git & GitHub", "Figma"],
-  Frontend: ["HTML & CSS", "JavaScript", "React", "Flutter", "Figma"],
-  Backend: ["Node.js", "Express", "MongoDB", "MySQL", "Firebase"],
-  "Core & Tools": ["Java", "C / C++", "Git & GitHub"],
-};
+const skillGroups = [
+  { number: "01", title: "Frontend & Frameworks", detail: "Building responsive, considered web interfaces.", items: ["HTML5", "CSS3", "JavaScript", "Next.js"] },
+  { number: "02", title: "Backend & Data", detail: "Application logic, APIs and data foundations.", items: ["Node.js", "Express.js", "MongoDB", "MySQL", "PostgreSQL", "Prisma ORM"] },
+  { number: "03", title: "Programming Languages", detail: "Core languages used across coursework and development.", items: ["C", "C++", "Java", "Python", "Dart"] },
+  { number: "04", title: "Mobile & Interface Design", detail: "Cross-platform development and shaping user experiences.", items: ["Flutter", "Figma", "FigJam", "UI Design", "Wireframing"] },
+  { number: "05", title: "Workflow & Deployment", detail: "Tools for collaboration, development and shipping.", items: ["Git", "GitHub", "VS Code", "Vercel"] },
+];
 
 const reveal = {
   hidden: { opacity: 0, y: 24, filter: "blur(5px)" },
@@ -45,10 +46,7 @@ export default function App() {
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [skillFilter, setSkillFilter] = useState("All");
   const [journeyOpen, setJourneyOpen] = useState(0);
-
-  const visibleSkills = useMemo(() => skillGroups[skillFilter], [skillFilter]);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -172,16 +170,22 @@ export default function App() {
         </section>
 
         <section className="skills section-wrap section-block" id="skills">
-          <SectionHeading eyebrow="TOOLS & TECHNOLOGIES" title="My toolkit." detail="A growing set of technologies I use to design, build and bring ideas to life." index="03" />
-          <div className="skill-filters" role="tablist" aria-label="Filter skills">
-            {Object.keys(skillGroups).map((group) => <button key={group} role="tab" aria-selected={skillFilter === group} className={skillFilter === group ? "skill-filter active" : "skill-filter"} onClick={() => setSkillFilter(group)}>{group}<span>{String(skillGroups[group].length).padStart(2, "0")}</span></button>)}
+          <SectionHeading eyebrow="TOOLS & TECHNOLOGIES" title={<>A considered<br />toolkit.</>} detail="The technologies and tools I use to turn ideas into useful digital experiences." index="03" />
+          <div className="toolkit-list">
+            {skillGroups.map((group) => (
+              <motion.article className="toolkit-group" key={group.number} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .55, delay: Number(group.number) * .055 }}>
+                <span className="toolkit-number">{group.number}</span>
+                <div className="toolkit-group-copy">
+                  <h3>{group.title}</h3>
+                  <p>{group.detail}</p>
+                </div>
+                <div className="toolkit-items">
+                  {group.items.map((item) => <span className="toolkit-item" key={item}>{item}</span>)}
+                </div>
+              </motion.article>
+            ))}
           </div>
-          <motion.div className="skill-grid" layout>
-            <AnimatePresence mode="popLayout">
-              {visibleSkills.map((skill, index) => <motion.div className="skill-item" key={skill} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .22, delay: index * .018 }}><span className="skill-number">{String(index + 1).padStart(2, "0")}</span><span>{skill}</span><ArrowUpRight size={14} /></motion.div>)}
-            </AnimatePresence>
-          </motion.div>
-          <p className="skill-note"><Sparkles size={14} /> The toolkit evolves with every idea I build.</p>
+          <p className="skill-note"><Sparkles size={14} /> A growing toolkit, shaped by every project.</p>
         </section>
 
         <section className="projects section-wrap section-block" id="projects">
