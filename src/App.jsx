@@ -9,7 +9,6 @@ import {
 const links = [
   { label: "Home", href: "#home", number: "01" },
   { label: "About", href: "#about", number: "02" },
-  { label: "Skills", href: "#skills", number: "03" },
   { label: "Projects", href: "#projects", number: "04" },
   { label: "Journey", href: "#experience", number: "05" },
   { label: "Contact", href: "#contact", number: "06" },
