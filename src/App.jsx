@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, ArrowUp, Github, Linkedin, Menu, X,
-  Code2, Palette, Layers3, Sparkles, Command, MousePointer2,
+  Code2, Palette, Layers3, Sparkles, MousePointer2,
   Braces, Monitor, Figma, Terminal, ChevronRight, ExternalLink
 } from "lucide-react";
 
@@ -43,10 +43,8 @@ function MagneticLink({ href, children, className = "" }) {
 export default function App() {
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [navVisible, setNavVisible] = useState(true);
   const [progress, setProgress] = useState(0);
   const [skillFilter, setSkillFilter] = useState("All");
-  const [commandOpen, setCommandOpen] = useState(false);
   const [journeyOpen, setJourneyOpen] = useState(0);
 
   const visibleSkills = useMemo(() => skillGroups[skillFilter], [skillFilter]);
@@ -65,38 +63,22 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    let lastY = window.scrollY;
-    let ticking = false;
     const update = () => {
-      const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? y / max : 0);
-      if (y < 30) setNavVisible(true);
-      else if (Math.abs(y - lastY) > 5) setNavVisible(y < lastY);
-      lastY = y;
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
+      setProgress(max > 0 ? window.scrollY / max : 0);
     };
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   useEffect(() => {
     const onKey = (event) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setCommandOpen((open) => !open);
-      }
-      if (event.key === "Escape") {
-        setCommandOpen(false);
-        setMenuOpen(false);
-      }
+      if (event.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -112,7 +94,6 @@ export default function App() {
   }, []);
 
   const goTo = (href) => {
-    setCommandOpen(false);
     setMenuOpen(false);
     setActive(href.slice(1));
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -123,7 +104,7 @@ export default function App() {
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
       <div className="ambient-pointer" aria-hidden="true" />
 
-      <header className={`topbar ${navVisible || menuOpen ? "is-visible" : "is-hidden"}`}>
+      <header className={`topbar ${menuOpen ? "menu-open" : ""}`}>
         <a className="brand" href="#home" onClick={() => setActive("home")} aria-label="Sujal Lohakare home">
           <span className="brand-mark">S.</span><span className="brand-name">SUJAL LOHAKARE</span>
         </a>
@@ -142,22 +123,9 @@ export default function App() {
           <button className="nav-cta" onClick={() => goTo("#contact")}>Let’s talk <ArrowUpRight size={14} /></button>
         </nav>
         <div className="topbar-tools">
-          <button className="command-trigger" onClick={() => setCommandOpen(true)} aria-label="Open quick navigation"><Command size={14} /><span>⌘ K</span></button>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </header>
-
-      <AnimatePresence>
-        {commandOpen && (
-          <motion.div className="command-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => { if (e.target === e.currentTarget) setCommandOpen(false); }}>
-            <motion.div className="command-panel" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: .98 }} transition={{ duration: .2 }}>
-              <div className="command-title"><Command size={16} /><span>QUICK NAVIGATION</span><kbd>ESC</kbd></div>
-              {links.map((link) => <button className="command-item" key={link.href} onClick={() => goTo(link.href)}><span>{link.number}</span>{link.label}<ArrowUpRight size={15} /></button>)}
-              <p className="command-hint">Jump to a section · Use Ctrl / ⌘ + K anytime</p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <main>
         <section className="hero section-wrap" id="home">
@@ -248,7 +216,7 @@ export default function App() {
       <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark">S.</span><span>SUJAL LOHAKARE</span></a><span>Designed with intention. Built with care.</span><span>© {new Date().getFullYear()} SUJAL LOHAKARE</span></footer>
 
       <AnimatePresence>
-        {progress > .12 && navVisible && <motion.button className="back-top" onClick={() => goTo("#home")} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} aria-label="Back to top"><ArrowUp size={17} /></motion.button>}
+        {progress > .12 && <motion.button className="back-top" onClick={() => goTo("#home")} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} aria-label="Back to top"><ArrowUp size={17} /></motion.button>}
       </AnimatePresence>
     </div>
   );
