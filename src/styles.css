@@ -329,3 +329,14 @@ body{background:#171513;color:#eee6dc}
 @media(prefers-reduced-motion:reduce){
   .core-competencies .principle{transition:none}
 }
+
+/* Direct contact links */
+.contact-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.contact-detail{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 12px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.018);color:var(--text);text-decoration:none;transition:border-color .22s ease,background .22s ease,transform .22s ease}
+.contact-detail>svg:first-child{flex:0 0 auto;color:var(--lime)}
+.contact-detail>span{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0;font-size:11px;overflow-wrap:anywhere}
+.contact-detail small{font-size:8px;letter-spacing:1.2px;color:var(--muted)}
+.contact-detail>svg:last-child{flex:0 0 auto;color:var(--muted);transition:transform .22s ease}
+.contact-detail:hover{border-color:rgba(184,214,138,.32);background:rgba(184,214,138,.045);transform:translateY(-2px)}
+.contact-detail:hover>svg:last-child{transform:translate(2px,-2px)}
+@media(max-width:760px){.contact-details{grid-template-columns:1fr;gap:8px}.contact-detail{padding:12px}}
