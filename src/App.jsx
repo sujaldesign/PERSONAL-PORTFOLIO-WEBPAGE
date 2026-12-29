@@ -10,8 +10,9 @@ const links = [
   { label: "Home", href: "#home", number: "01" },
   { label: "About", href: "#about", number: "02" },
   { label: "Skills", href: "#skills", number: "03" },
-  { label: "Journey", href: "#experience", number: "04" },
-  { label: "Contact", href: "#contact", number: "05" },
+  { label: "Projects", href: "#projects", number: "04" },
+  { label: "Journey", href: "#experience", number: "05" },
+  { label: "Contact", href: "#contact", number: "06" },
 ];
 
 const skillGroups = {
@@ -29,7 +30,7 @@ const reveal = {
 function SectionHeading({ eyebrow, title, detail, index }) {
   return (
     <div className="section-heading">
-      <div className="heading-meta"><span className="eyebrow">{eyebrow}</span>{index && <span className="heading-index">{index} / 05</span>}</div>
+      <div className="heading-meta"><span className="eyebrow">{eyebrow}</span>{index && <span className="heading-index">{index} / 06</span>}</div>
       <h2>{title}</h2>
       {detail && <p>{detail}</p>}
     </div>
@@ -183,8 +184,44 @@ export default function App() {
           <p className="skill-note"><Sparkles size={14} /> The toolkit evolves with every idea I build.</p>
         </section>
 
+        <section className="projects section-wrap section-block" id="projects">
+          <SectionHeading eyebrow="SELECTED WORK" title={<>Ideas, in<br />the making.</>} detail="A space for selected builds, experiments and interfaces. Project details will be added as each case study is ready." index="04" />
+          <div className="project-grid">
+            {[
+              { number: "01", type: "WEB EXPERIENCE", title: "Project showcase", note: "A place for a complete web experience and its story.", code: "BUILD / 001", mark: "01" },
+              { number: "02", type: "PRODUCT INTERFACE", title: "Interface study", note: "A closer look at interaction, layout and product thinking.", code: "DESIGN / 002", mark: "02" },
+              { number: "03", type: "DEVELOPMENT", title: "In progress", note: "An evolving space for experiments and technical explorations.", code: "LAB / 003", mark: "03" },
+            ].map((project) => <motion.article className="project-card" key={project.number}
+              onMouseMove={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+                event.currentTarget.style.setProperty("--tilt-x", ((.5 - y) * 13).toFixed(2) + "deg");
+                event.currentTarget.style.setProperty("--tilt-y", ((x - .5) * 16).toFixed(2) + "deg");
+                event.currentTarget.style.setProperty("--shine-x", (x * 100).toFixed(1) + "%");
+                event.currentTarget.style.setProperty("--shine-y", (y * 100).toFixed(1) + "%");
+              }}
+              onMouseLeave={(event) => {
+                event.currentTarget.style.setProperty("--tilt-x", "0deg");
+                event.currentTarget.style.setProperty("--tilt-y", "0deg");
+                event.currentTarget.style.setProperty("--shine-x", "50%");
+                event.currentTarget.style.setProperty("--shine-y", "50%");
+              }}
+              whileInView={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 24 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: Number(project.number) * .08 }}>
+              <div className="project-card-inner">
+                <div className="project-card-art" aria-hidden="true"><span className="project-art-orbit orbit-a" /><span className="project-art-orbit orbit-b" /><span className="project-art-number">{project.mark}</span><span className="project-art-cross">＋</span></div>
+                <div className="project-card-meta"><span>{project.type}</span><span>{project.code}</span></div>
+                <h3>{project.title}</h3>
+                <p>{project.note}</p>
+                <div className="project-card-foot"><span>CASE STUDY TO BE ADDED</span><span className="project-card-arrow"><ArrowUpRight size={16} /></span></div>
+              </div>
+            </motion.article>)}
+          </div>
+          <p className="project-note"><Sparkles size={14} /> Hover over a card to explore its depth. More work coming soon.</p>
+        </section>
+
         <section className="experience section-wrap section-block" id="experience">
-          <SectionHeading eyebrow="EXPERIENCE & EDUCATION" title="The journey so far." detail="A few milestones shaping how I think, build and learn." index="04" />
+          <SectionHeading eyebrow="EXPERIENCE & EDUCATION" title="The journey so far." detail="A few milestones shaping how I think, build and learn." index="05" />
           <div className="timeline">
             {[
               { label: "INTERNSHIP", title: "Frontend Web Developer Intern", org: "CodTech IT Solutions", body: "Worked on frontend development tasks focused on interactive web experiences, responsive layouts and practical UI implementation.", detail: "Focused on translating interface requirements into responsive, usable web experiences." },
