@@ -144,12 +144,10 @@ export default function App() {
           <motion.div className="hero-visual" initial={{ opacity: 0, scale: .94, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1, delay: .15, ease: [.22, 1, .36, 1] }}>
             <div className="visual-glow" />
             <div className="visual-grid" />
-            <motion.div className="gradient-art" whileHover={{ scale: 1.025, rotate: -2 }} transition={{ type: "spring", stiffness: 150, damping: 18 }} aria-label="Abstract interactive gradient artwork">
-              <div className="gradient-art-core" />
-              <div className="gradient-art-ring ring-a" />
-              <div className="gradient-art-ring ring-b" />
-              <span className="gradient-art-label">A DIGITAL SPACE<br /><b>IN PROGRESS</b></span>
-              <span className="gradient-art-coordinate">SL — 2026</span>
+            <motion.div className="portrait-cutout-wrap" whileHover={{ y: -7, scale: 1.025 }} transition={{ type: "spring", stiffness: 170, damping: 18 }}>
+              <div className="portrait-aura" />
+              <img className="portrait-cutout" src="/profile-cutout.png" alt="Sujal Lohakare" />
+              <span className="portrait-caption"><span>SUJAL LOHAKARE</span><span>DESIGN MINDED · DEVELOPMENT DRIVEN</span></span>
             </motion.div>
             <motion.div className="orbit orbit-one" animate={{ rotate: 360 }} transition={{ duration: 34, repeat: Infinity, ease: "linear" }} />
             <motion.div className="orbit orbit-two" animate={{ rotate: -360 }} transition={{ duration: 48, repeat: Infinity, ease: "linear" }} />
