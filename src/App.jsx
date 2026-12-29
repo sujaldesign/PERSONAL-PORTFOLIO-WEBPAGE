@@ -24,6 +24,7 @@ function SectionHeading({ eyebrow, title, detail }) {
 export default function App() {
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -36,11 +37,40 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    const updateNavigation = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY;
+
+      if (currentY < 24) {
+        setNavVisible(true);
+      } else if (Math.abs(delta) > 6) {
+        setNavVisible(delta < 0);
+      }
+
+      lastScrollY = currentY;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateNavigation);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="site-shell">
-      <header className="topbar">
+      <header className={navVisible || menuOpen ? "topbar is-visible" : "topbar is-hidden"}>
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Sujal Lohakare home"><span className="brand-mark">S.</span><span>SUJAL LOHAKARE</span></a>
         <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
           {links.map((link) => {
