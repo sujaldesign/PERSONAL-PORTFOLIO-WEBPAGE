@@ -263,3 +263,85 @@ body{background:#171513;color:#eee6dc}
 @media(max-width:650px){
   .projects .project-links .project-github-link{min-width:120px;min-height:36px}
 }
+
+/* Minimal editorial toolkit */
+.skills .toolkit-list{
+  display:flex;
+  flex-direction:column;
+  margin-top:clamp(34px,5vw,62px);
+  border-top:1px solid rgba(231,216,199,.13);
+}
+.skills .toolkit-group{
+  display:grid;
+  grid-template-columns:42px minmax(170px,.85fr) minmax(0,1.5fr);
+  align-items:start;
+  gap:22px;
+  padding:25px 0 27px;
+  border-bottom:1px solid rgba(231,216,199,.13);
+  transition:border-color .3s ease;
+}
+.skills .toolkit-group:hover{border-bottom-color:rgba(211,190,169,.38)}
+.skills .toolkit-number{
+  padding-top:5px;
+  color:#a89581;
+  font-size:9px;
+  letter-spacing:1.2px;
+  font-variant-numeric:tabular-nums;
+}
+.skills .toolkit-group-copy h3{
+  margin:0;
+  color:#eee6dc;
+  font-family:var(--display);
+  font-size:clamp(17px,1.7vw,21px);
+  font-weight:500;
+  letter-spacing:-.45px;
+  line-height:1.3;
+  transition:color .25s ease;
+}
+.skills .toolkit-group:hover .toolkit-group-copy h3{color:#d8bea5}
+.skills .toolkit-group-copy p{
+  max-width:255px;
+  margin:7px 0 0;
+  color:#93877b;
+  font-size:10px;
+  line-height:1.7;
+}
+.skills .toolkit-items{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px 17px;
+  padding-top:3px;
+}
+.skills .toolkit-item{
+  position:relative;
+  color:#b9aea2;
+  font-size:11px;
+  line-height:1.7;
+  white-space:nowrap;
+  transition:color .22s ease,transform .22s ease;
+}
+.skills .toolkit-item:hover{color:#f0dfce;transform:translateY(-1px)}
+.skills .toolkit-item:not(:last-child):after{
+  content:"";
+  position:absolute;
+  top:50%;
+  right:-10px;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:rgba(188,166,143,.55);
+}
+.skills .skill-note{margin-top:23px}
+@media(max-width:760px){
+  .skills .toolkit-group{grid-template-columns:28px minmax(0,1fr);gap:10px 15px;padding:22px 0}
+  .skills .toolkit-group-copy p{max-width:none}
+  .skills .toolkit-items{grid-column:2;gap:8px 15px;padding-top:3px}
+}
+@media(max-width:480px){
+  .skills .toolkit-group{grid-template-columns:23px minmax(0,1fr);gap:8px 11px}
+  .skills .toolkit-item{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .skills .toolkit-group,.skills .toolkit-item{transition:none}
+}
