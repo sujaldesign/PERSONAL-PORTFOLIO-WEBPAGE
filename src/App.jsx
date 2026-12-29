@@ -185,39 +185,41 @@ export default function App() {
         </section>
 
         <section className="projects section-wrap section-block" id="projects">
-          <SectionHeading eyebrow="SELECTED WORK" title={<>Ideas, in<br />the making.</>} detail="A space for selected builds, experiments and interfaces. Project details will be added as each case study is ready." index="04" />
+          <SectionHeading eyebrow="SELECTED WORK" title={<>Built with<br />intent.</>} detail="A selection of products and experiments exploring data, communities and meaningful digital experiences." index="04" />
           <div className="project-grid">
             {[
-              { number: "01", type: "WEB EXPERIENCE", title: "Project showcase", note: "A place for a complete web experience and its story.", code: "BUILD / 001", mark: "01" },
-              { number: "02", type: "PRODUCT INTERFACE", title: "Interface study", note: "A closer look at interaction, layout and product thinking.", code: "DESIGN / 002", mark: "02" },
-              { number: "03", type: "DEVELOPMENT", title: "In progress", note: "An evolving space for experiments and technical explorations.", code: "LAB / 003", mark: "03" },
-            ].map((project) => <motion.article className="project-card" key={project.number}
+              { number:"01", type:"BANKING CUSTOMER ANALYTICS", title:"Ledgerly", note:"A full-stack analytics workspace for customer profiles, transaction activity and portfolio-level insights. Includes account-scoped workspaces, CSV import/export, RFM-style segmentation and heuristic anomaly review.", stack:["React","Node.js","Express","PostgreSQL","Prisma"], code:"ANALYTICS / 001", mark:"L.", status:"LIVE APPLICATION", href:"https://github.com/sujaldesign/LEDGERLY", live:"https://ledgerly-pi-kohl.vercel.app/", accent:"ledgerly" },
+              { number:"02", type:"COMMUNITY & CITY COORDINATION", title:"CIVITAS", note:"A cross-platform community coordination concept for web and mobile, bringing together communities, public posts, private meetups, opt-in location sharing and route-aware check-ins. Currently under active development.", stack:["React","TypeScript","Node.js","Socket.IO","Prisma","Expo"], code:"COMMUNITY / 002", mark:"C.", status:"IN DEVELOPMENT", href:"https://github.com/sujaldesign/CIVITAS", accent:"civitas" },
+              { number:"03", type:"MEMORIES-FIRST SOCIAL PLATFORM", title:"LUMO", note:"A private social experience centred on capturing and revisiting meaningful moments, with search, save and like interactions. Its chat foundation adds authenticated conversations, groups and invitation flows; durable media and realtime delivery remain in progress.", stack:["Next.js","React","TypeScript","PostgreSQL","Prisma"], code:"SOCIAL / 003", mark:"L.", status:"IN DEVELOPMENT", href:"https://github.com/sujaldesign/LUMO", accent:"lumo" },
+            ].map((project) => <motion.article className={`project-card ${project.accent}`} key={project.number}
               onMouseMove={(event) => {
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return;
                 const rect = event.currentTarget.getBoundingClientRect();
                 const x = (event.clientX - rect.left) / rect.width;
                 const y = (event.clientY - rect.top) / rect.height;
-                event.currentTarget.style.setProperty("--tilt-x", ((.5 - y) * 13).toFixed(2) + "deg");
-                event.currentTarget.style.setProperty("--tilt-y", ((x - .5) * 16).toFixed(2) + "deg");
-                event.currentTarget.style.setProperty("--shine-x", (x * 100).toFixed(1) + "%");
-                event.currentTarget.style.setProperty("--shine-y", (y * 100).toFixed(1) + "%");
+                event.currentTarget.style.setProperty("--tilt-x", ((.5-y)*11).toFixed(2)+"deg");
+                event.currentTarget.style.setProperty("--tilt-y", ((x-.5)*14).toFixed(2)+"deg");
+                event.currentTarget.style.setProperty("--shine-x",(x*100).toFixed(1)+"%");
+                event.currentTarget.style.setProperty("--shine-y",(y*100).toFixed(1)+"%");
               }}
               onMouseLeave={(event) => {
-                event.currentTarget.style.setProperty("--tilt-x", "0deg");
-                event.currentTarget.style.setProperty("--tilt-y", "0deg");
-                event.currentTarget.style.setProperty("--shine-x", "50%");
-                event.currentTarget.style.setProperty("--shine-y", "50%");
+                event.currentTarget.style.setProperty("--tilt-x","0deg");
+                event.currentTarget.style.setProperty("--tilt-y","0deg");
+                event.currentTarget.style.setProperty("--shine-x","50%");
+                event.currentTarget.style.setProperty("--shine-y","50%");
               }}
-              whileInView={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 24 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: Number(project.number) * .08 }}>
+              whileInView={{opacity:1,y:0}} initial={{opacity:0,y:24}} viewport={{once:true,amount:.2}} transition={{duration:.55,delay:Number(project.number)*.08}}>
               <div className="project-card-inner">
-                <div className="project-card-art" aria-hidden="true"><span className="project-art-orbit orbit-a" /><span className="project-art-orbit orbit-b" /><span className="project-art-number">{project.mark}</span><span className="project-art-cross">＋</span></div>
-                <div className="project-card-meta"><span>{project.type}</span><span>{project.code}</span></div>
+                <div className={`project-card-art ${project.accent}-art`} aria-hidden="true"><span className="project-art-orbit orbit-a"/><span className="project-art-orbit orbit-b"/><span className="project-art-number">{project.mark}</span><span className="project-art-cross">↗</span><span className="project-art-caption">{project.code}</span></div>
+                <div className="project-card-meta"><span>{project.type}</span><span>{project.number} / 03</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.note}</p>
-                <div className="project-card-foot"><span>CASE STUDY TO BE ADDED</span><span className="project-card-arrow"><ArrowUpRight size={16} /></span></div>
+                <div className="project-tech">{project.stack.map((tech)=><span key={tech}>{tech}</span>)}</div>
+                <div className="project-card-foot"><span className="project-status"><i/> {project.status}</span><div className="project-links">{project.live && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live application`} title="Live application"><Monitor size={15}/></a>}<a href={project.href} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} GitHub repository`} title="View source on GitHub"><Github size={15}/><span>Source</span><ArrowUpRight size={13}/></a></div></div>
               </div>
             </motion.article>)}
           </div>
-          <p className="project-note"><Sparkles size={14} /> Hover over a card to explore its depth. More work coming soon.</p>
+          <p className="project-note"><Sparkles size={14}/> Move your pointer across a card to tilt it. Select Source to inspect the code, or the live icon to open Ledgerly.</p>
         </section>
 
         <section className="experience section-wrap section-block" id="experience">
