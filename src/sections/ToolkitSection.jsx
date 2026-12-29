@@ -15,7 +15,7 @@ export default function ToolkitSection() {
     <section className="skills section-wrap section-block" id="skills">
           <SectionHeading eyebrow="TOOLS & TECHNOLOGIES" title={<>A considered<br />toolkit.</>} detail="The technologies and tools I use to turn ideas into useful digital experiences." index="03" />
           <div className="toolkit-list">
-            {skillGroups.map((group) => (
+            {toolkitGroups.map((group) => (
               <motion.article className="toolkit-group" key={group.number} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .55, delay: Number(group.number) * .055 }}>
                 <span className="toolkit-number">{group.number}</span>
                 <div className="toolkit-group-copy">
