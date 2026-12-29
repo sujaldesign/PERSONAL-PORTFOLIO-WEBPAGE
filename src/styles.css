@@ -17,3 +17,9 @@
 @media(min-width:761px){.nav-links{animation:nav-enter .55s cubic-bezier(.2,.8,.2,1) both}.nav-link:focus-visible,.nav-cta:focus-visible{outline:2px solid var(--lime);outline-offset:3px}}
 @keyframes nav-enter{from{opacity:0;transform:translate(-50%,-44%);filter:blur(5px)}to{opacity:1;transform:translate(-50%,-50%);filter:blur(0)}}
 @media(max-width:900px) and (min-width:761px){.topbar{padding-inline:22px}.nav-links{gap:1px}.nav-link{padding-inline:10px}.nav-cta{padding-inline:10px}.brand{font-size:9px}}
+
+/* Navigation polish: final overrides keep the glass tab compact and centered. */
+.nav-links{gap:3px;padding:6px;border:1px solid rgba(231,237,222,.12);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 10px 35px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.nav-link{min-height:36px;padding:0 14px;border-radius:8px}
+.nav-cta{min-height:36px;margin-left:4px;padding:0 14px;border-radius:8px;background:rgba(255,255,255,.035)}
+@media(max-width:760px){.nav-links{gap:3px;padding:12px;left:12px;right:12px;top:65px;transform:none;border-radius:13px;background:rgba(22,24,20,.94)}.nav-link{min-height:43px;padding:0 14px}.nav-cta{min-height:42px;margin:7px 0 0;padding:0 14px}}
