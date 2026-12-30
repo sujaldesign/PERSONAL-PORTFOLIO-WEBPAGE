@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, ArrowUp, Github, Linkedin, Menu, X,
@@ -75,6 +75,7 @@ function MagneticLink({ href, children, className = "" }) {
 
 export default function App() {
   const [active, setActive] = useState("home");
+  const navigationScroll = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [journeyOpen, setJourneyOpen] = useState(0);
@@ -84,6 +85,7 @@ export default function App() {
     const updateActiveSection = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        if (navigationScroll.current) return;
         const marker = Math.min(window.innerHeight * 0.36, 300);
         let current = links[0].href.slice(1);
         links.forEach(({ href }) => {
@@ -97,11 +99,17 @@ export default function App() {
       });
     };
     updateActiveSection();
+    const finishNavigationScroll = () => {
+      navigationScroll.current = false;
+      updateActiveSection();
+    };
     window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("scrollend", finishNavigationScroll);
     window.addEventListener("resize", updateActiveSection);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("scrollend", finishNavigationScroll);
       window.removeEventListener("resize", updateActiveSection);
     };
   }, []);
@@ -140,7 +148,12 @@ export default function App() {
   const goTo = (href) => {
     setMenuOpen(false);
     setActive(href.slice(1));
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const target = document.querySelector(href);
+    if (!target) return;
+    const alreadyAtTarget = Math.abs(target.getBoundingClientRect().top) < 8;
+    navigationScroll.current = !alreadyAtTarget;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (alreadyAtTarget) navigationScroll.current = false;
   };
 
   return (
