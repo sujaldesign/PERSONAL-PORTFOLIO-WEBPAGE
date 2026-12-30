@@ -167,7 +167,7 @@ export default function App() {
     }
 
     navigationScrolling.current = true;
-    const duration = 460;
+    const duration = 380;
     const startedAt = performance.now();
     const easeInOutCubic = (progress) => progress < 0.5
       ? 4 * progress * progress * progress
@@ -204,7 +204,7 @@ export default function App() {
               <a key={link.href} className={selected ? "nav-link active" : "nav-link"} href={link.href}
                 aria-current={selected ? "page" : undefined}
                 onClick={(event) => { event.preventDefault(); goTo(link.href); }}>
-                {selected && <motion.span layoutId="nav-active-pill" className="nav-active-indicator" aria-hidden="true" transition={{ type: "spring", stiffness: 460, damping: 38, mass: 0.72 }} />}
+                {selected && <motion.span layoutId="nav-active-pill" className="nav-active-indicator" aria-hidden="true" transition={{ type: "spring", stiffness: 780, damping: 48, mass: 0.48 }} />}
                 <span className="nav-label">{link.label}</span>
               </a>
             );
