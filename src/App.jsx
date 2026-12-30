@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, ArrowUp, Github, Linkedin, Menu, X,
@@ -75,42 +75,21 @@ function MagneticLink({ href, children, className = "" }) {
 
 export default function App() {
   const [active, setActive] = useState("home");
-  const navigationFrame = useRef(0);
-  const navigationScrolling = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [journeyOpen, setJourneyOpen] = useState(0);
 
   useEffect(() => {
-    let frame = 0;
-    const updateActiveSection = () => {
-      if (navigationScrolling.current) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (navigationScrolling.current) return;
-        const marker = Math.min(window.innerHeight * 0.38, 320);
-        let current = links[0].href.slice(1);
-        for (const { href } of links) {
-          const section = document.querySelector(href);
-          if (section && section.getBoundingClientRect().top <= marker) current = section.id;
-        }
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-          current = links[links.length - 1].href.slice(1);
-        }
-        setActive((previous) => previous === current ? previous : current);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
       });
-    };
-    updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("resize", updateActiveSection);
-    window.addEventListener("scrollend", updateActiveSection);
-    return () => {
-      cancelAnimationFrame(frame);
-      cancelAnimationFrame(navigationFrame.current);
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
-      window.removeEventListener("scrollend", updateActiveSection);
-    };
+    }, { rootMargin: "-38% 0px -48% 0px", threshold: 0 });
+    links.forEach(({ href }) => {
+      const section = document.querySelector(href);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -146,45 +125,8 @@ export default function App() {
 
   const goTo = (href) => {
     setMenuOpen(false);
-    const target = document.querySelector(href);
-    if (!target) return;
-
-    const sectionId = href.slice(1);
-    setActive(sectionId);
-    cancelAnimationFrame(navigationFrame.current);
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const startY = window.scrollY;
-    const targetY = Math.max(0, Math.min(
-      target.getBoundingClientRect().top + startY,
-      document.documentElement.scrollHeight - window.innerHeight
-    ));
-
-    if (reduceMotion || Math.abs(targetY - startY) < 2) {
-      navigationScrolling.current = false;
-      window.scrollTo(0, targetY);
-      return;
-    }
-
-    navigationScrolling.current = true;
-    const duration = 380;
-    const startedAt = performance.now();
-    const easeInOutCubic = (progress) => progress < 0.5
-      ? 4 * progress * progress * progress
-      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-    const travel = (now) => {
-      const progress = Math.min((now - startedAt) / duration, 1);
-      const eased = easeInOutCubic(progress);
-      window.scrollTo(0, startY + (targetY - startY) * eased);
-      if (progress < 1) {
-        navigationFrame.current = requestAnimationFrame(travel);
-      } else {
-        navigationScrolling.current = false;
-        setActive(sectionId);
-      }
-    };
-    navigationFrame.current = requestAnimationFrame(travel);
+    setActive(href.slice(1));
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -203,8 +145,8 @@ export default function App() {
             return (
               <a key={link.href} className={selected ? "nav-link active" : "nav-link"} href={link.href}
                 aria-current={selected ? "page" : undefined}
-                onClick={(event) => { event.preventDefault(); goTo(link.href); }}>
-                {selected && <motion.span layoutId="nav-active-pill" className="nav-active-indicator" aria-hidden="true" transition={{ type: "spring", stiffness: 780, damping: 48, mass: 0.48 }} />}
+                onClick={() => { setActive(link.href.slice(1)); setMenuOpen(false); }}>
+                {selected && <motion.span className="nav-active-indicator" layoutId="nav-active-indicator" transition={{ type: "spring", stiffness: 430, damping: 34 }} />}
                 <span className="nav-label">{link.label}</span>
               </a>
             );
