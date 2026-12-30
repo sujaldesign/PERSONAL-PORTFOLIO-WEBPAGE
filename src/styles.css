@@ -425,3 +425,59 @@ body{background:#171513;color:#eee6dc}
     transform-origin:center center;
   }
 }
+
+
+/* Stable navigation positioning: center the floating pill against the viewport */
+@media (min-width:761px){
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .topbar .nav-links{
+    position:fixed !important;
+    left:50vw !important;
+    right:auto !important;
+    top:38px !important;
+    width:max-content;
+    max-width:calc(100vw - 360px);
+    margin:0 !important;
+    transform:translate3d(-50%,-50%,0) !important;
+    scale:1 !important;
+    transform-origin:50% 50% !important;
+    animation:none !important;
+    white-space:nowrap;
+    z-index:51;
+  }
+  .topbar .nav-link{
+    flex:0 0 auto;
+  }
+}
+@media (min-width:761px) and (max-width:900px){
+  .topbar .nav-links{
+    gap:1px;
+    padding:5px;
+    max-width:calc(100vw - 180px);
+  }
+  .topbar .nav-link{
+    padding-inline:9px;
+    font-size:10px;
+  }
+  .topbar .nav-cta{
+    padding-inline:10px;
+  }
+}
+@media (max-width:760px){
+  .topbar .nav-links{
+    position:absolute !important;
+    top:65px !important;
+    left:12px !important;
+    right:12px !important;
+    width:auto;
+    max-width:none;
+    transform:none !important;
+    scale:1 !important;
+    animation:none !important;
+    white-space:normal;
+  }
+}
