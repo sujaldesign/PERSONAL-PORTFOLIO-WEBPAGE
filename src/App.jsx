@@ -19,17 +19,20 @@ const reveal = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const snowflakes = Array.from({ length: 82 }, (_, index) => {
-  const duration = 8 + ((index * 7) % 10);
+const snowflakes = Array.from({ length: 58 }, (_, index) => {
+  const duration = 15 + ((index * 11) % 15);
+  const depth = (index * 17) % 3;
   return {
     id: index,
     left: (index * 37.7) % 100,
-    size: 2 + ((index * 13) % 5),
+    size: 1.4 + ((index * 7) % 4) * 0.72,
     duration,
-    // Start each flake at a different point in its cycle so snowfall is already in progress on load.
-    delay: -((index * 1.73) % duration),
-    drift: ((index * 19) % 100) - 50,
-    opacity: 0.28 + ((index * 17) % 55) / 100,
+    // Stagger the cycle so the snowfall feels continuous from the first frame.
+    delay: -((index * 2.31) % duration),
+    drift: ((index * 23) % 54) - 27,
+    sway: 8 + ((index * 5) % 17),
+    opacity: [0.13, 0.22, 0.34][depth],
+    blur: [0.0, 0.45, 0.9][depth],
   };
 });
 
@@ -46,6 +49,8 @@ function Snowfall() {
             "--flake-duration": `${flake.duration}s`,
             "--flake-delay": `${flake.delay}s`,
             "--flake-drift": `${flake.drift}px`,
+            "--flake-sway": `${flake.sway}px`,
+            "--flake-blur": `${flake.blur}px`,
             "--flake-opacity": flake.opacity,
           }}
         />
