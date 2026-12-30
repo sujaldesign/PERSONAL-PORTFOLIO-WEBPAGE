@@ -340,3 +340,7 @@ body{background:#171513;color:#eee6dc}
 .contact-detail:hover{border-color:rgba(184,214,138,.32);background:rgba(184,214,138,.045);transform:translateY(-2px)}
 .contact-detail:hover>svg:last-child{transform:translate(2px,-2px)}
 @media(max-width:760px){.contact-details{grid-template-columns:1fr;gap:8px}.contact-detail{padding:12px}}
+
+/* Tighten the transition from the final education milestone to Contact */
+.experience .timeline-item:last-child{border-bottom:0}
+.contact{border-top:0;padding-top:34px}
