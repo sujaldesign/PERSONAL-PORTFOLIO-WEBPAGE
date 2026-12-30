@@ -355,7 +355,7 @@ body{background:#171513;color:#eee6dc}
   position:absolute;top:-12px;left:var(--flake-left);width:var(--flake-size);height:var(--flake-size);
   border-radius:50%;background:rgba(247,244,236,.9);opacity:var(--flake-opacity);
   box-shadow:0 0 7px rgba(245,244,235,.38);
-  animation:snowfall-drift var(--flake-duration) linear var(--flake-delay) infinite;
+  animation-name:snowfall-drift;animation-duration:var(--flake-duration);animation-timing-function:linear;animation-delay:var(--flake-delay);animation-iteration-count:infinite;animation-fill-mode:both;
   will-change:transform;
 }
 @keyframes snowfall-drift{
