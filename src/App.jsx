@@ -203,7 +203,9 @@ export default function App() {
           <div className="timeline">
             {[
               { label: "INTERNSHIP", title: "Frontend Web Developer Intern", org: "CodTech IT Solutions", body: "Worked on frontend development tasks focused on interactive web experiences, responsive layouts and practical UI implementation.", detail: "Focused on translating interface requirements into responsive, usable web experiences." },
-              { label: "EDUCATION", title: "B.E. — Computer Engineering", org: "Savitribai Phule Pune University", body: "Currently pursuing undergraduate studies with an interest in software development and user-focused technology.", detail: "Building a strong foundation in programming, engineering concepts and product thinking." },
+              { label: "UNDERGRADUATE", title: "B.E. — Computer Engineering", org: "Savitribai Phule Pune University", body: "Currently pursuing undergraduate studies with an interest in software development and user-focused technology.", detail: "Building a strong foundation in programming, engineering concepts and product thinking." },
+              { label: "HIGHER SECONDARY · 2022", title: "HSC — 12th Standard", org: "Madhyamik Ashram Shala, Gherdi Mangalweda", body: "Completed higher secondary education with 82.33%.", detail: "Year of completion: 2022 · Score: 82.33%." },
+              { label: "SECONDARY · 2020", title: "SSC — 10th Standard", org: "J. M. Rathi English School and Junior College, Roha", body: "Completed secondary education with 87.00%.", detail: "Year of completion: 2020 · Score: 87.00%." },
             ].map((item, index) => <motion.article className={journeyOpen === index ? "timeline-item expanded" : "timeline-item"} key={item.label} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .3 }}>
               <span className="timeline-date">{item.label}</span>
               <button className="timeline-main" onClick={() => setJourneyOpen(journeyOpen === index ? -1 : index)} aria-expanded={journeyOpen === index}>
