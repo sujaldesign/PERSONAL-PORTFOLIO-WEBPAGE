@@ -4,7 +4,7 @@ import "./toolkit-archive.css";
 
 const toolkitGroups = [
   { number: "01", title: "Frontend Development", detail: "Building responsive interfaces and bringing interactions to life.", items: ["HTML5", "CSS3", "JavaScript", "Framer Motion"] },
-  { number: "02", title: "Backend & Databases", detail: "Developing application logic and working with structured and document data.", items: ["Node.js", "MongoDB", "MySQL", "PostgreSQL"] },
+  { number: "02", title: "Backend & Databases", detail: "Developing application logic and working with relational databases.", items: ["Node.js", "MySQL", "PostgreSQL"] },
   { number: "03", title: "Programming Languages", detail: "Languages used across software development and engineering.", items: ["C++", "Java", "Python", "Dart"] },
   { number: "04", title: "Mobile Development", detail: "Building cross-platform mobile experiences.", items: ["Flutter"] },
   { number: "05", title: "UI/UX & Product Design", detail: "Designing thoughtful interfaces and exploring user-centred experiences.", items: ["Figma", "FigJam", "Wireframing", "UI Design", "UX Research"] },
