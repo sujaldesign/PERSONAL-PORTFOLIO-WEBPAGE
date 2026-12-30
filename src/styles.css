@@ -344,3 +344,28 @@ body{background:#171513;color:#eee6dc}
 /* Tighten the transition from the final education milestone to Contact */
 .experience .timeline-item:last-child{border-bottom:0}
 .contact{border-top:0;padding-top:34px}
+
+
+/* Subtle snowfall overlay — floats above cards and controls without blocking interaction */
+.snowfall-layer{
+  position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:none;
+  contain:strict;isolation:isolate;
+}
+.snowflake{
+  position:absolute;top:-12px;left:var(--flake-left);width:var(--flake-size);height:var(--flake-size);
+  border-radius:50%;background:rgba(247,244,236,.9);opacity:var(--flake-opacity);
+  box-shadow:0 0 7px rgba(245,244,235,.38);
+  animation:snowfall-drift var(--flake-duration) linear var(--flake-delay) infinite;
+  will-change:transform;
+}
+@keyframes snowfall-drift{
+  0%{transform:translate3d(0,-15px,0) rotate(0deg)}
+  50%{transform:translate3d(calc(var(--flake-drift)*.45),50vh,0) rotate(160deg)}
+  100%{transform:translate3d(var(--flake-drift),110vh,0) rotate(320deg)}
+}
+@media(max-width:700px){
+  .snowflake{box-shadow:0 0 4px rgba(245,244,235,.28)}
+}
+@media(prefers-reduced-motion:reduce){
+  .snowflake{animation:none;display:none}
+}
