@@ -481,3 +481,13 @@ body{background:#171513;color:#eee6dc}
     white-space:normal;
   }
 }
+
+
+/* Navigation should be in its final position immediately, without entrance delay */
+.topbar .nav-links{
+  animation:none !important;
+  transition:none !important;
+}
+.topbar .nav-links.is-open{
+  animation:none !important;
+}
