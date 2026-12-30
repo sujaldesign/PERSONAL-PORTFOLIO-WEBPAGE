@@ -2,9 +2,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ToolkitSection from "./sections/ToolkitSection";
 import {
-  ArrowDown, ArrowUpRight, ArrowUp, Github, Linkedin, Menu, X,
-  Code2, Palette, Layers3, Sparkles, MousePointer2, Users, Brain, Aperture,
-  Braces, Monitor, Figma, Terminal, ChevronRight, ExternalLink, Mail, Instagram, Phone
+  ArrowDown, ArrowUpRight, ArrowUp, Github, Menu, X,
+  Users, Brain, Aperture, Braces, Monitor, Figma, ChevronRight, Mail, Instagram, Phone
 } from "lucide-react";
 
 const links = [
@@ -57,7 +56,7 @@ export default function App() {
   useEffect(() => {
     const update = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? window.scrollY / max : 0);
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -100,7 +99,7 @@ export default function App() {
         <a className="brand" href="#home" onClick={() => setActive("home")} aria-label="Sujal Lohakare home">
           <span className="brand-mark">S.</span><span className="brand-name">SUJAL LOHAKARE</span>
         </a>
-        <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
+        <nav id="primary-navigation" className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
           {links.map((link) => {
             const selected = active === link.href.slice(1);
             return (
@@ -114,7 +113,7 @@ export default function App() {
           <a className="nav-cta" href="#contact" onClick={() => { setActive("contact"); setMenuOpen(false); }}>Let’s talk <ArrowUpRight size={14} /></a>
         </nav>
         <div className="topbar-tools">
-          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
+          <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="primary-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </header>
 
@@ -224,7 +223,7 @@ export default function App() {
           <motion.div className="contact-panel" initial="hidden" whileInView="visible" variants={reveal} viewport={{ once: true, amount: .3 }}>
             <div className="contact-orbit" />
             <span className="eyebrow">HAVE SOMETHING IN MIND?</span>
-            <span className="contact-index">05 — LET’S CONNECT</span>
+            <span className="contact-index">06 — LET’S CONNECT</span>
             <h2>Good ideas<br /><span>start somewhere.</span></h2>
             <p>Open to connecting, collaborating and learning through interesting ideas.</p>
             <div className="contact-actions"><a className="button button-primary" href="https://www.linkedin.com/in/sujal-lohakare/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a><a className="button button-quiet" href="https://github.com/sujaldesign" target="_blank" rel="noreferrer">Explore GitHub <ArrowUpRight size={16} /></a></div>
