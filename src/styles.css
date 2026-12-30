@@ -491,3 +491,31 @@ body{background:#171513;color:#eee6dc}
 .topbar .nav-links.is-open{
   animation:none !important;
 }
+
+
+/* Navigation interaction polish: stable centering and immediate active feedback */
+@media (min-width:761px){
+  .topbar .nav-links{
+    left:50% !important;
+    top:50% !important;
+    transform:translate3d(-50%,-50%,0) !important;
+    animation:none !important;
+    transition:none !important;
+  }
+}
+.topbar .nav-link{
+  transition:color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.topbar .nav-link.active{
+  color:#f5f6f1;
+  background:rgba(209,182,154,.13);
+  border:1px solid rgba(209,182,154,.22);
+}
+.topbar .nav-link .nav-active-indicator{display:none}
+.topbar .nav-link:hover{
+  color:#fff;
+  background:rgba(231,216,199,.08);
+}
+@media(prefers-reduced-motion:reduce){
+  .topbar .nav-link{transition:none!important}
+}
