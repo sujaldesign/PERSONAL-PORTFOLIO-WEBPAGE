@@ -146,12 +146,11 @@ export default function App() {
               <a key={link.href} className={selected ? "nav-link active" : "nav-link"} href={link.href}
                 aria-current={selected ? "page" : undefined}
                 onClick={() => { setActive(link.href.slice(1)); setMenuOpen(false); }}>
-                {selected && <motion.span className="nav-active-indicator" layoutId="nav-active-indicator" transition={{ type: "spring", stiffness: 430, damping: 34 }} />}
                 <span className="nav-label">{link.label}</span>
               </a>
             );
           })}
-          <button className="nav-cta" onClick={() => goTo("#contact")}>Let’s talk <ArrowUpRight size={14} /></button>
+          <a className="nav-cta" href="#contact" onClick={() => { setActive("contact"); setMenuOpen(false); }}>Let’s talk <ArrowUpRight size={14} /></a>
         </nav>
         <div className="topbar-tools">
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
