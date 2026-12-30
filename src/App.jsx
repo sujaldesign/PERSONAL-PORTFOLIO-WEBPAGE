@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import ToolkitSection from "./sections/ToolkitSection";
 import {
   ArrowDown, ArrowUpRight, ArrowUp, Github, Linkedin, Menu, X,
   Code2, Palette, Layers3, Sparkles, MousePointer2, Users, Brain, Aperture,
@@ -9,6 +10,7 @@ import {
 const links = [
   { label: "Home", href: "#home", number: "01" },
   { label: "About", href: "#about", number: "02" },
+  { label: "Skills", href: "#skills", number: "03" },
   { label: "Projects", href: "#projects", number: "04" },
   { label: "Journey", href: "#experience", number: "05" },
   { label: "Contact", href: "#contact", number: "06" },
@@ -159,6 +161,8 @@ export default function App() {
         </section>
 
         
+
+        <ToolkitSection />
 
         <section className="projects section-wrap section-block" id="projects">
           <SectionHeading eyebrow="SELECTED WORK" title={<>Built with<br />intent.</>} detail="A selection of products and experiments exploring data, communities and meaningful digital experiences." index="04" />
