@@ -19,46 +19,6 @@ const reveal = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const snowflakes = Array.from({ length: 82 }, (_, index) => {
-  const duration = 8 + ((index * 7) % 10);
-  const depth = (index * 17) % 3;
-  return {
-    id: index,
-    left: (index * 37.7) % 100,
-    size: 2 + ((index * 13) % 5),
-    duration,
-    // Offset each flake so the snowfall is already in progress on load.
-    delay: -((index * 1.73) % duration),
-    drift: ((index * 19) % 100) - 50,
-    sway: 5 + ((index * 5) % 10),
-    opacity: 0.28 + ((index * 17) % 55) / 100,
-    blur: [0, 0.25, 0.5][depth],
-  };
-});
-
-function Snowfall() {
-  return (
-    <div className="snowfall-layer" aria-hidden="true">
-      {snowflakes.map((flake) => (
-        <span
-          className="snowflake"
-          key={flake.id}
-          style={{
-            "--flake-left": `${flake.left}%`,
-            "--flake-size": `${flake.size}px`,
-            "--flake-duration": `${flake.duration}s`,
-            "--flake-delay": `${flake.delay}s`,
-            "--flake-drift": `${flake.drift}px`,
-            "--flake-sway": `${flake.sway}px`,
-            "--flake-blur": `${flake.blur}px`,
-            "--flake-opacity": flake.opacity,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function SectionHeading({ eyebrow, title, detail, index }) {
   return (
     <div className="section-heading">
@@ -133,7 +93,6 @@ export default function App() {
     <div className="site-shell">
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
       <div className="ambient-pointer" aria-hidden="true" />
-      <Snowfall />
 
       <header className={`topbar ${menuOpen ? "menu-open" : ""}`}>
         <a className="brand" href="#home" onClick={() => setActive("home")} aria-label="Sujal Lohakare home">
