@@ -363,3 +363,32 @@ body{background:#171513;color:#eee6dc}
 .topbar .nav-link{justify-content:flex-start!important;min-height:0!important;padding:13px 0!important;border-bottom:1px solid var(--line)!important}
 .topbar .nav-cta{margin-top:14px!important;justify-content:center!important}
 }
+
+
+/* Final responsive and accessibility safeguards */
+:root{--text:#eee6dc}
+html{scroll-padding-top:88px}
+.topbar{background:rgba(23,21,19,.94)!important}
+@media(min-width:761px) and (max-width:900px){
+  .topbar .nav-links{gap:clamp(12px,1.8vw,18px)!important}
+  .topbar .nav-link{font-size:11px!important}
+  .topbar .nav-cta{padding-inline:10px!important}
+}
+@media(max-width:760px){
+  .topbar .nav-links{background:rgba(35,29,24,.97)!important}
+  .topbar .nav-link{width:100%}
+}
+:where(a,button,[tabindex]):focus-visible{
+  outline:2px solid #d1b69a;
+  outline-offset:4px;
+}
+@media(hover:none){
+  .project-card{transform:none!important;will-change:auto}
+  .project-card:before{opacity:.45}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card,.project-card-inner,.contact-detail,.toolkit-group,.toolkit-item{
+    transition:none!important;
+    animation:none!important;
+  }
+}
