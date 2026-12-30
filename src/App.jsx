@@ -75,7 +75,6 @@ function MagneticLink({ href, children, className = "" }) {
 
 export default function App() {
   const [active, setActive] = useState("home");
-  const navigationScroll = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [journeyOpen, setJourneyOpen] = useState(0);
@@ -85,13 +84,12 @@ export default function App() {
     const updateActiveSection = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (navigationScroll.current) return;
-        const marker = Math.min(window.innerHeight * 0.36, 300);
+        const marker = Math.min(window.innerHeight * 0.38, 320);
         let current = links[0].href.slice(1);
-        links.forEach(({ href }) => {
+        for (const { href } of links) {
           const section = document.querySelector(href);
           if (section && section.getBoundingClientRect().top <= marker) current = section.id;
-        });
+        }
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
           current = links[links.length - 1].href.slice(1);
         }
@@ -99,18 +97,14 @@ export default function App() {
       });
     };
     updateActiveSection();
-    const finishNavigationScroll = () => {
-      navigationScroll.current = false;
-      updateActiveSection();
-    };
     window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("scrollend", finishNavigationScroll);
     window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("scrollend", updateActiveSection);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("scrollend", finishNavigationScroll);
       window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("scrollend", updateActiveSection);
     };
   }, []);
 
@@ -151,9 +145,10 @@ export default function App() {
     const target = document.querySelector(href);
     if (!target) return;
     const alreadyAtTarget = Math.abs(target.getBoundingClientRect().top) < 8;
-    navigationScroll.current = !alreadyAtTarget;
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-    if (alreadyAtTarget) navigationScroll.current = false;
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
   };
 
   return (
@@ -173,7 +168,7 @@ export default function App() {
               <a key={link.href} className={selected ? "nav-link active" : "nav-link"} href={link.href}
                 aria-current={selected ? "page" : undefined}
                 onClick={(event) => { event.preventDefault(); goTo(link.href); }}>
-                {selected && <span className="nav-active-indicator" aria-hidden="true" />}
+                {selected && <motion.span layoutId="nav-active-pill" className="nav-active-indicator" aria-hidden="true" transition={{ type: "spring", stiffness: 460, damping: 38, mass: 0.72 }} />}
                 <span className="nav-label">{link.label}</span>
               </a>
             );
