@@ -416,5 +416,12 @@ body{background:#171513;color:#eee6dc}
 
 /* Enlarge the floating navigation pill without changing its centered anchor */
 @media(min-width:761px){
-  .topbar .nav-links{scale:1.3}
+  .topbar .nav-links{
+    left:50%;
+    top:50%;
+    margin:0;
+    transform:translate(-50%,-50%);
+    scale:1.105;
+    transform-origin:center center;
+  }
 }
