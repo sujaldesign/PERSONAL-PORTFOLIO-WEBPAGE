@@ -80,16 +80,30 @@ export default function App() {
   const [journeyOpen, setJourneyOpen] = useState(0);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActive(entry.target.id);
+    let frame = 0;
+    const updateActiveSection = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const marker = Math.min(window.innerHeight * 0.36, 300);
+        let current = links[0].href.slice(1);
+        links.forEach(({ href }) => {
+          const section = document.querySelector(href);
+          if (section && section.getBoundingClientRect().top <= marker) current = section.id;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          current = links[links.length - 1].href.slice(1);
+        }
+        setActive((previous) => previous === current ? previous : current);
       });
-    }, { rootMargin: "-38% 0px -48% 0px", threshold: 0 });
-    links.forEach(({ href }) => {
-      const section = document.querySelector(href);
-      if (section) observer.observe(section);
-    });
-    return () => observer.disconnect();
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -145,7 +159,7 @@ export default function App() {
             return (
               <a key={link.href} className={selected ? "nav-link active" : "nav-link"} href={link.href}
                 aria-current={selected ? "page" : undefined}
-                onClick={() => { setActive(link.href.slice(1)); setMenuOpen(false); }}>
+                onClick={(event) => { event.preventDefault(); goTo(link.href); }}>
                 {selected && <span className="nav-active-indicator" aria-hidden="true" />}
                 <span className="nav-label">{link.label}</span>
               </a>
