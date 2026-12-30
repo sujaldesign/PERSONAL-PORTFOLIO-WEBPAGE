@@ -19,15 +19,19 @@ const reveal = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const snowflakes = Array.from({ length: 46 }, (_, index) => ({
-  id: index,
-  left: (index * 37.7) % 100,
-  size: 2 + ((index * 13) % 5),
-  duration: 11 + ((index * 7) % 14),
-  delay: -((index * 3.1) % 24),
-  drift: ((index * 19) % 100) - 50,
-  opacity: 0.28 + ((index * 17) % 55) / 100,
-}));
+const snowflakes = Array.from({ length: 82 }, (_, index) => {
+  const duration = 8 + ((index * 7) % 10);
+  return {
+    id: index,
+    left: (index * 37.7) % 100,
+    size: 2 + ((index * 13) % 5),
+    duration,
+    // Start each flake at a different point in its cycle so snowfall is already in progress on load.
+    delay: -((index * 1.73) % duration),
+    drift: ((index * 19) % 100) - 50,
+    opacity: 0.28 + ((index * 17) % 55) / 100,
+  };
+});
 
 function Snowfall() {
   return (
