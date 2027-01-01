@@ -7,12 +7,12 @@ import {
 } from "lucide-react";
 
 const links = [
-  { label: "Home", href: "#home", number: "01" },
-  { label: "About", href: "#about", number: "02" },
-  { label: "Skills", href: "#skills", number: "03" },
-  { label: "Projects", href: "#projects", number: "04" },
-  { label: "Journey", href: "#experience", number: "05" },
-  { label: "Contact", href: "#contact", number: "06" },
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Journey", href: "#experience" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const reveal = {
@@ -20,10 +20,10 @@ const reveal = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-function SectionHeading({ eyebrow, title, detail, index }) {
+function SectionHeading({ eyebrow, title, detail }) {
   return (
     <div className="section-heading">
-      <div className="heading-meta"><span className="eyebrow">{eyebrow}</span>{index && <span className="heading-index">{index} / 06</span>}</div>
+      <div className="heading-meta"><span className="eyebrow">{eyebrow}</span></div>
       <h2>{title}</h2>
       {detail && <p>{detail}</p>}
     </div>
@@ -176,16 +176,16 @@ export default function App() {
         </section>
 
         <section className="about section-wrap section-block" id="about">
-          <SectionHeading eyebrow="A LITTLE ABOUT ME" title={<>Curiosity meets<br />craft.</>} index="02" />
+          <SectionHeading eyebrow="A LITTLE ABOUT ME" title={<>Curiosity meets<br />craft.</>} />
           <motion.div className="about-content" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .25 }}>
             <p className="about-lead">I enjoy turning ideas into useful, well-crafted digital products.</p>
             <div className="about-body"><p>I’m a Computer Engineering student at SPPU, driven by curiosity and a passion for creating meaningful digital experiences. I enjoy bringing technology and creativity together, exploring how products work and shaping how they feel through intuitive interfaces and thoughtful design. Beyond development, I’m drawn to visual storytelling, creative thinking and the small details that make an experience memorable. I believe great digital products aren’t just built to function; they’re crafted to connect, inspire and leave an impression.</p><a className="inline-link" href="https://github.com/sujaldesign" target="_blank" rel="noreferrer">Explore my GitHub <ArrowUpRight size={15} /></a></div>
           </motion.div>
           <div className="principles core-competencies">
             <div className="core-heading"><span className="eyebrow">BEYOND THE CODE</span><h2>Core competencies<span>.</span></h2><p>The strengths and perspectives I bring to the way I work.</p></div>
-            <motion.div className="principle" whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 240, damping: 18 }}><span className="principle-icon"><Users size={18} /></span><span className="eyebrow">01 — PEOPLE & INITIATIVE</span><h3>Leadership</h3><p>Taking initiative, bringing people together and helping turn shared ideas into meaningful progress.</p><span className="principle-index">01</span></motion.div>
-            <motion.div className="principle" whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 240, damping: 18 }}><span className="principle-icon"><Brain size={18} /></span><span className="eyebrow">02 — REASONING</span><h3>Analytical thinking</h3><p>Looking beyond the obvious, connecting details and approaching challenges with a clear, considered mindset.</p><span className="principle-index">02</span></motion.div>
-            <motion.div className="principle" whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 240, damping: 18 }}><span className="principle-icon"><Aperture size={18} /></span><span className="eyebrow">03 — OBSERVATION & IMAGINATION</span><h3>Creative vision</h3><p>Noticing the details others might miss, capturing meaningful moments and seeing creative possibilities in everyday scenes.</p><span className="principle-index">03</span></motion.div>
+            <motion.div className="principle" whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 240, damping: 18 }}><span className="principle-icon"><Users size={18} /></span><span className="eyebrow">PEOPLE & INITIATIVE</span><h3>Leadership</h3><p>Taking initiative, bringing people together and helping turn shared ideas into meaningful progress.</p></motion.div>
+            <motion.div className="principle" whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 240, damping: 18 }}><span className="principle-icon"><Brain size={18} /></span><span className="eyebrow">REASONING</span><h3>Analytical thinking</h3><p>Looking beyond the obvious, connecting details and approaching challenges with a clear, considered mindset.</p></motion.div>
+            <motion.div className="principle" whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 240, damping: 18 }}><span className="principle-icon"><Aperture size={18} /></span><span className="eyebrow">OBSERVATION & IMAGINATION</span><h3>Creative vision</h3><p>Noticing the details others might miss, capturing meaningful moments and seeing creative possibilities in everyday scenes.</p></motion.div>
           </div>
         </section>
 
@@ -194,13 +194,13 @@ export default function App() {
         <ToolkitSection />
 
         <section className="projects section-wrap section-block" id="projects">
-          <SectionHeading eyebrow="SELECTED WORK" title={<>Built with<br />intent.</>} detail="A selection of products and experiments exploring data, communities and meaningful digital experiences." index="04" />
+          <SectionHeading eyebrow="SELECTED WORK" title={<>Built with<br />intent.</>} detail="A selection of products and experiments exploring data, communities and meaningful digital experiences." />
           <div className="project-grid">
             {[
-              { number:"01", type:"BANKING CUSTOMER ANALYTICS", title:"Ledgerly", note:"A full-stack analytics workspace for customer profiles, transaction activity and portfolio-level insights. Includes account-scoped workspaces, CSV import/export, RFM-style segmentation and heuristic anomaly review.", stack:["React","Node.js","Express","PostgreSQL","Prisma"], code:"ANALYTICS / 001", mark:"L.", status:"LIVE APPLICATION", href:"https://github.com/sujaldesign/LEDGERLY", live:"https://ledgerly-pi-kohl.vercel.app/", accent:"ledgerly" },
-              { number:"02", type:"COMMUNITY & CITY COORDINATION", title:"CIVITAS", note:"A cross-platform community coordination concept for web and mobile, bringing together communities, public posts, private meetups, opt-in location sharing and route-aware check-ins. Currently under active development.", stack:["React","TypeScript","Node.js","Socket.IO","Prisma","Expo"], code:"COMMUNITY / 002", mark:"C.", status:"IN DEVELOPMENT", href:"https://github.com/sujaldesign/CIVITAS", accent:"civitas" },
-              { number:"03", type:"MEMORIES-FIRST SOCIAL PLATFORM", title:"LUMO", note:"A private social experience centred on capturing and revisiting meaningful moments, with search, save and like interactions. Its chat foundation adds authenticated conversations, groups and invitation flows; durable media and realtime delivery remain in progress.", stack:["Next.js","React","TypeScript","PostgreSQL","Prisma"], code:"SOCIAL / 003", mark:"L.", status:"IN DEVELOPMENT", href:"https://github.com/sujaldesign/LUMO", accent:"lumo" },
-            ].map((project) => <motion.article className={`project-card ${project.accent}`} key={project.number}
+              { type:"BANKING CUSTOMER ANALYTICS", title:"Ledgerly", note:"A full-stack analytics workspace for customer profiles, transaction activity and portfolio-level insights. Includes account-scoped workspaces, CSV import/export, RFM-style segmentation and heuristic anomaly review.", stack:["React","Node.js","Express","PostgreSQL","Prisma"], code:"" mark:"L.", status:"LIVE APPLICATION", href:"https://github.com/sujaldesign/LEDGERLY", live:"https://ledgerly-pi-kohl.vercel.app/", accent:"ledgerly" },
+              { type:"COMMUNITY & CITY COORDINATION", title:"CIVITAS", note:"A cross-platform community coordination concept for web and mobile, bringing together communities, public posts, private meetups, opt-in location sharing and route-aware check-ins. Currently under active development.", stack:["React","TypeScript","Node.js","Socket.IO","Prisma","Expo"], code:"" mark:"C.", status:"IN DEVELOPMENT", href:"https://github.com/sujaldesign/CIVITAS", accent:"civitas" },
+              { type:"MEMORIES-FIRST SOCIAL PLATFORM", title:"LUMO", note:"A private social experience centred on capturing and revisiting meaningful moments, with search, save and like interactions. Its chat foundation adds authenticated conversations, groups and invitation flows; durable media and realtime delivery remain in progress.", stack:["Next.js","React","TypeScript","PostgreSQL","Prisma"], code:"" mark:"L.", status:"IN DEVELOPMENT", href:"https://github.com/sujaldesign/LUMO", accent:"lumo" },
+            ].map((project) => <motion.article className={`project-card ${project.accent}`} key={project.title}
               onMouseMove={(event) => {
                 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return;
                 const rect = event.currentTarget.getBoundingClientRect();
@@ -217,10 +217,10 @@ export default function App() {
                 event.currentTarget.style.setProperty("--shine-x","50%");
                 event.currentTarget.style.setProperty("--shine-y","50%");
               }}
-              whileInView={{opacity:1}} initial={{opacity:0}} viewport={{once:true,amount:.2}} transition={{duration:.55,delay:Number(project.number)*.08}}>
+              whileInView={{opacity:1}} initial={{opacity:0}} viewport={{once:true,amount:.2}} transition={{duration:.55,delay:0.12}}>
               <div className="project-card-inner">
-                <div className={`project-card-art ${project.accent}-art`} aria-label={`${project.title} project image placeholder`}><span className="project-art-orbit orbit-a"/><span className="project-art-orbit orbit-b"/><span className="project-art-number">{project.mark}</span><span className="project-art-cross">↗</span><span className="project-art-caption">{project.code}</span></div>
-                <div className="project-card-meta"><span>{project.type}</span><span>{project.number} / 03</span></div>
+                <div className={`project-card-art ${project.accent}-art`} aria-label={`${project.title} project image placeholder`}><span className="project-art-orbit orbit-a"/><span className="project-art-orbit orbit-b"/><span className="project-art-number">{project.mark}</span><span className="project-art-cross">↗</span></div>
+                <div className="project-card-meta"><span>{project.type}</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.note}</p>
                 <div className="project-tech">{project.stack.map((tech)=><span key={tech}>{tech}</span>)}</div>
@@ -231,7 +231,7 @@ export default function App() {
         </section>
 
         <section className="experience section-wrap section-block" id="experience">
-          <SectionHeading eyebrow="EXPERIENCE & EDUCATION" title="The journey so far." detail="A few milestones shaping how I think, build and learn." index="05" />
+          <SectionHeading eyebrow="EXPERIENCE & EDUCATION" title="The journey so far." detail="A few milestones shaping how I think, build and learn." />
           <div className="timeline">
             {[
               { label: "INTERNSHIP", title: "Frontend Web Developer Intern", org: "CodTech IT Solutions", body: "Worked on frontend development tasks focused on interactive web experiences, responsive layouts and practical UI implementation.", detail: "Focused on translating interface requirements into responsive, usable web experiences." },
@@ -253,7 +253,7 @@ export default function App() {
           <motion.div className="contact-panel" initial="hidden" whileInView="visible" variants={reveal} viewport={{ once: true, amount: .3 }}>
             <div className="contact-orbit" />
             <span className="eyebrow">HAVE SOMETHING IN MIND?</span>
-            <span className="contact-index">06 — LET’S CONNECT</span>
+            <span className="contact-index">LET’S CONNECT</span>
             <h2>Good ideas<br /><span>start somewhere.</span></h2>
             <p>Open to connecting, collaborating and learning through interesting ideas.</p>
             <div className="contact-actions"><a className="button button-primary" href="https://www.linkedin.com/in/sujal-lohakare/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a><a className="button button-quiet" href="https://github.com/sujaldesign" target="_blank" rel="noreferrer">Explore GitHub <ArrowUpRight size={16} /></a></div>
