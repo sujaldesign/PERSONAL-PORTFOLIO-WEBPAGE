@@ -37,7 +37,5 @@ npm run preview
 The project showcase is intentionally left out for now and can be added when the final project details and visuals are ready.
 
 ## Links
-
-- **Live Portfolio:** https://personal-portfolio-webpage-mauve.vercel.app
 - GitHub: https://github.com/sujaldesign
 - LinkedIn: https://linkedin.com/in/sujal-lohakare
