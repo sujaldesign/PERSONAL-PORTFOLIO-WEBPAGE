@@ -35,10 +35,16 @@ function MagneticLink({ href, children, className = "" }) {
 }
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [journeyOpen, setJourneyOpen] = useState(0);
+
+  useEffect(() => {
+    const revealSite = window.setTimeout(() => setIsLoading(false), 1450);
+    return () => window.clearTimeout(revealSite);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -92,6 +98,33 @@ export default function App() {
 
   return (
     <div className="site-shell">
+      <AnimatePresence>
+        {isLoading && (
+          <motion.div
+            className="portfolio-loader"
+            role="status"
+            aria-live="polite"
+            aria-label="Loading portfolio"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -10, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
+          >
+            <motion.div
+              className="loader-content"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="loader-mark">S<span>.</span></div>
+              <p className="loader-name">SUJAL LOHAKARE</p>
+              <p className="loader-message">A thoughtful experience is taking shape.</p>
+              <div className="loader-track"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.25, ease: "easeInOut" }} /></div>
+              <div className="loader-foot"><span>PORTFOLIO / 2027</span><span>PLEASE WAIT</span></div>
+            </motion.div>
+            <span className="loader-orbit loader-orbit-one" aria-hidden="true" />
+            <span className="loader-orbit loader-orbit-two" aria-hidden="true" />
+          </motion.div>
+        )}
+      </AnimatePresence>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
       <div className="ambient-pointer" aria-hidden="true" />
 
