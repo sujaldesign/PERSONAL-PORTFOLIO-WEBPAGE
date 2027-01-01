@@ -127,7 +127,7 @@ export default function App() {
 
       <header className={`topbar ${menuOpen ? "menu-open" : ""}`}>
         <a className="brand" href="#home" onClick={() => setActive("home")} aria-label="Sujal Lohakare home">
-          <span className="brand-mark monogram-mark" aria-hidden="true"><span className="monogram-s">S</span><span className="monogram-l">L</span></span><span className="brand-name">SUJAL LOHAKARE</span>
+          <span className="brand-name">SUJAL LOHAKARE</span>
         </a>
         <nav id="primary-navigation" className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
           {links.map((link) => {
@@ -267,7 +267,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark monogram-mark" aria-hidden="true"><span className="monogram-s">S</span><span className="monogram-l">L</span></span><span>SUJAL LOHAKARE</span></a><span>© {new Date().getFullYear()} SUJAL LOHAKARE</span></footer>
+      <footer className="footer section-wrap"><a className="brand footer-brand" href="#home"><span>SUJAL LOHAKARE</span></a><span>© {new Date().getFullYear()} SUJAL LOHAKARE</span></footer>
 
       <AnimatePresence>
         {progress > .12 && <motion.button className="back-top" onClick={() => goTo("#home")} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} aria-label="Back to top"><ArrowUp size={17} /></motion.button>}
