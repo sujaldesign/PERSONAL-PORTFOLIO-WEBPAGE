@@ -392,3 +392,35 @@ html{scroll-padding-top:88px}
     animation:none!important;
   }
 }
+
+
+/* Portfolio entry experience */
+.portfolio-loader{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;
+  isolation:isolate;background:radial-gradient(ellipse at 50% 44%,rgba(137,105,82,.2),transparent 38%),linear-gradient(145deg,#171513 0%,#1c1916 52%,#151412 100%);
+}
+.loader-content{position:relative;z-index:2;width:min(330px,calc(100% - 56px));text-align:center}
+.loader-mark{
+  display:grid;place-items:center;width:62px;height:62px;margin:0 auto 25px;
+  border:1px solid rgba(209,182,154,.48);border-radius:19px;color:#eee6dc;
+  background:linear-gradient(145deg,rgba(209,182,154,.13),rgba(255,255,255,.025));
+  box-shadow:0 14px 50px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.09);
+  font:600 25px var(--display);letter-spacing:-2px
+}
+.loader-mark span{color:#d1b69a}
+.loader-name{margin:0;color:#eee6dc;font:600 10px var(--display);letter-spacing:2.8px}
+.loader-message{margin:11px 0 29px;color:#a69b8f;font-size:11px;letter-spacing:.15px}
+.loader-track{height:2px;overflow:hidden;background:rgba(231,216,199,.13);border-radius:10px}
+.loader-track span{display:block;width:100%;height:100%;transform-origin:left;background:linear-gradient(90deg,#92745c,#d1b69a);box-shadow:0 0 13px rgba(209,182,154,.5)}
+.loader-foot{display:flex;justify-content:space-between;margin-top:12px;color:#766b60;font-size:7px;letter-spacing:1.5px}
+.loader-orbit{position:absolute;z-index:0;left:50%;top:50%;border:1px solid rgba(209,182,154,.07);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-24deg)}
+.loader-orbit-one{width:min(72vw,560px);height:min(72vw,560px)}
+.loader-orbit-two{width:min(88vw,720px);height:min(88vw,720px);transform:translate(-50%,-50%) rotate(34deg);border-color:rgba(209,182,154,.045)}
+@media(max-width:600px){
+  .loader-content{width:calc(100% - 64px)}
+  .loader-mark{width:56px;height:56px;border-radius:17px}
+  .loader-message{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-loader *{animation:none!important;transition:none!important}
+}
