@@ -114,11 +114,8 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="loader-mark monogram-mark loader-monogram" aria-hidden="true"><span className="monogram-s">S</span><span className="monogram-l">L</span><i /></div>
               <p className="loader-name">SUJAL LOHAKARE</p>
-              <p className="loader-message">A thoughtful experience is taking shape.</p>
-              <div className="loader-track"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.25, ease: "easeInOut" }} /></div>
-              <div className="loader-foot"><span>PORTFOLIO / 2027</span><span>PLEASE WAIT</span></div>
+              <div className="loader-track" aria-hidden="true"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.35, ease: "easeInOut" }} /></div>
             </motion.div>
             <span className="loader-orbit loader-orbit-one" aria-hidden="true" />
             <span className="loader-orbit loader-orbit-two" aria-hidden="true" />
