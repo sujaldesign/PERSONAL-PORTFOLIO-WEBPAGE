@@ -424,3 +424,22 @@ html{scroll-padding-top:88px}
 @media(prefers-reduced-motion:reduce){
   .portfolio-loader *{animation:none!important;transition:none!important}
 }
+
+
+/* Signature SL monogram — no enclosing badge */
+.brand-mark.monogram-mark,.loader-mark.monogram-mark{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;
+ width:auto;height:auto;min-width:0;min-height:0;margin:0;padding:0;
+ border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;
+ color:#e6c8a8;font-family:Georgia,'Times New Roman',serif;font-weight:400;
+ letter-spacing:-.16em;line-height:.9
+}
+.brand-mark.monogram-mark{font-size:25px;width:35px;height:35px;flex:0 0 35px}
+.brand-mark.monogram-mark .monogram-s{position:relative;z-index:2;font-size:1.05em}
+.brand-mark.monogram-mark .monogram-l{position:relative;z-index:1;margin-left:-.04em;margin-top:.23em;font-size:.92em}
+.loader-mark.monogram-mark{width:100px;height:100px;margin:0 auto 24px;font-size:76px;letter-spacing:-.19em;text-shadow:0 0 28px rgba(209,182,154,.12)}
+.loader-mark.monogram-mark .monogram-s{z-index:2}
+.loader-mark.monogram-mark .monogram-l{z-index:1;margin-left:-.02em;margin-top:.2em}
+.loader-monogram i{position:absolute;z-index:3;left:4%;top:53%;width:95%;height:1px;background:linear-gradient(90deg,transparent,rgba(226,192,157,.95),transparent);transform:rotate(-31deg);opacity:.85}
+.loader-monogram:after{content:"";position:absolute;right:10px;top:9px;width:5px;height:5px;background:#e6c8a8;border-radius:50%;box-shadow:0 0 13px 3px rgba(230,200,168,.35)}
+@media(max-width:600px){.loader-mark.monogram-mark{width:82px;height:82px;font-size:64px}}
