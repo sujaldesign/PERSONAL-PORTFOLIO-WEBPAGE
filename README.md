@@ -1,6 +1,6 @@
 # Sujal Lohakare — Personal Portfolio
-
-                                      [**🚀 Live Portfolio**](https://personal-portfolio-webpage-mauve.vercel.app)
+ 
+  [**🚀 Live Portfolio**](https://personal-portfolio-webpage-mauve.vercel.app)
 
 A minimal, responsive portfolio built with React and Vite. The visual direction uses a charcoal palette, muted lime accents, subtle motion and a restrained editorial layout.
 
