@@ -443,3 +443,61 @@ html{scroll-padding-top:88px}
 .loader-monogram i{position:absolute;z-index:3;left:4%;top:53%;width:95%;height:1px;background:linear-gradient(90deg,transparent,rgba(226,192,157,.95),transparent);transform:rotate(-31deg);opacity:.85}
 .loader-monogram:after{content:"";position:absolute;right:10px;top:9px;width:5px;height:5px;background:#e6c8a8;border-radius:50%;box-shadow:0 0 13px 3px rgba(230,200,168,.35)}
 @media(max-width:600px){.loader-mark.monogram-mark{width:82px;height:82px;font-size:64px}}
+
+
+/* Final black-and-gold personal loading screen */
+.portfolio-loader{
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(166,119,48,.13),transparent 25%),
+    radial-gradient(ellipse at 100% 100%,rgba(166,119,48,.12),transparent 27%),
+    #050505;
+}
+.portfolio-loader::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 20%,rgba(0,0,0,.28) 100%);
+}
+.portfolio-loader .loader-orbit{display:none}
+.portfolio-loader .loader-content{
+  width:min(780px,calc(100% - 48px));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.portfolio-loader .loader-name{
+  margin:0;
+  color:#a8874b;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  font-size:clamp(17px,3.25vw,38px);
+  font-weight:750;
+  line-height:1.2;
+  letter-spacing:clamp(.22em,1.15vw,.38em);
+  text-transform:uppercase;
+  white-space:nowrap;
+  text-shadow:0 0 24px rgba(168,135,75,.12);
+}
+.portfolio-loader .loader-track{
+  width:clamp(150px,19vw,240px);
+  height:2px;
+  margin-top:34px;
+  border-radius:0;
+  background:rgba(168,135,75,.18);
+}
+.portfolio-loader .loader-track span{
+  background:linear-gradient(90deg,#70552d,#c7a35c);
+  box-shadow:0 0 12px rgba(199,163,92,.42);
+}
+@media(max-width:520px){
+  .portfolio-loader .loader-name{
+    font-size:clamp(14px,4vw,20px);
+    letter-spacing:.19em;
+  }
+  .portfolio-loader .loader-track{margin-top:27px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-loader .loader-track span{transform:scaleX(1)!important}
+}
